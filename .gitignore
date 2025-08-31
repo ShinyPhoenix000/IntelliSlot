@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environments
+venv/
+.env
+.env.*
+.venv/
+
+# macOS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# Test, coverage, and build
+htmlcov/
+.tox/
+.coverage
+.cache
+.pytest_cache/
+dist/
+build/
+.eggs/
+*.egg-info/
+
+# Docker
+*.log
+docker-compose.override.yml

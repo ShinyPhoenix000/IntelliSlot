@@ -1,0 +1,1 @@
+"""IntelliSlot app package."""
