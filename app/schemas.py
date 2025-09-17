@@ -3,7 +3,6 @@ from pydantic import BaseModel
 from typing import Optional, List
 from datetime import datetime
 
-# Candidate Schemas
 class CandidateBase(BaseModel):
     name: str
     email: str
@@ -18,7 +17,6 @@ class Candidate(CandidateBase):
     class Config:
         orm_mode = True
 
-# Interviewer Schemas
 class InterviewerBase(BaseModel):
     name: str
     email: str
@@ -34,7 +32,6 @@ class Interviewer(InterviewerBase):
     class Config:
         orm_mode = True
 
-# Interview Schemas
 class InterviewBase(BaseModel):
     candidate_id: int
     interviewer_id: int

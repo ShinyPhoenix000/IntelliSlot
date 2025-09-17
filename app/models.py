@@ -1,14 +1,11 @@
 
 
-"""
-SQLAlchemy ORM models for IntelliSlot database tables.
-"""
+
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from .database import Base
 
 class Candidate(Base):
-    """Database model for a candidate."""
     __tablename__ = "candidates"
     id: int = Column(Integer, primary_key=True, index=True)
     name: str = Column(String, nullable=False)
@@ -16,7 +13,6 @@ class Candidate(Base):
     interviews = relationship("Interview", back_populates="candidate")
 
 class Interviewer(Base):
-    """Database model for an interviewer."""
     __tablename__ = "interviewers"
     id: int = Column(Integer, primary_key=True, index=True)
     name: str = Column(String, nullable=False)
@@ -25,7 +21,6 @@ class Interviewer(Base):
     interviews = relationship("Interview", back_populates="interviewer")
 
 class Interview(Base):
-    """Database model for an interview."""
     __tablename__ = "interviews"
     id: int = Column(Integer, primary_key=True, index=True)
     candidate_id: int = Column(Integer, ForeignKey("candidates.id"), nullable=False)

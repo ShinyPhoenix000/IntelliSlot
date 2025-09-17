@@ -1,14 +1,11 @@
 
-"""
-Scheduling helper functions for IntelliSlot.
-"""
+
 import logging
 from typing import List, Optional, Dict, Any
 
 logger = logging.getLogger("intellislot.scheduler")
 
 def find_common_slot(candidate_slots: List[str], interviewer_slots: List[str]) -> Optional[str]:
-    """Return the first overlapping slot (ISO 8601 string) between candidate and interviewer slots, or None if no overlap."""
     candidate_set = set(candidate_slots)
     interviewer_set = set(interviewer_slots)
     common = candidate_set & interviewer_set
@@ -20,7 +17,6 @@ def find_common_slot(candidate_slots: List[str], interviewer_slots: List[str]) -
     return slot
 
 def assign_slot(candidate: Any, interviewer: Any) -> Optional[Dict[str, Any]]:
-    """Assign the first common slot between candidate and interviewer. Remove from interviewer.available_slots if assigned."""
     slot = find_common_slot(getattr(candidate, 'preferred_slots', []), getattr(interviewer, 'available_slots', []))
     if slot:
         if slot in interviewer.available_slots:
@@ -31,7 +27,6 @@ def assign_slot(candidate: Any, interviewer: Any) -> Optional[Dict[str, Any]]:
     return None
 
 def cancel_slot(scheduled: Dict[str, Any], interviewer: Any) -> None:
-    """Add the slot back to interviewer.available_slots when a scheduled interview is canceled."""
     slot = scheduled.get("slot")
     if slot and slot not in interviewer.available_slots:
         interviewer.available_slots.append(slot)

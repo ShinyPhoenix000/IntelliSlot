@@ -1,7 +1,5 @@
 
-"""
-Utility functions for IntelliSlot scheduling logic.
-"""
+
 import logging
 from datetime import datetime, timedelta
 from typing import List, Any, Optional
@@ -9,7 +7,6 @@ from typing import List, Any, Optional
 logger = logging.getLogger("intellislot.utils")
 
 def is_conflict(scheduled_time: datetime, existing_interviews: List[Any]) -> bool:
-    """Check if scheduled_time overlaps with any existing interview (1 hour duration)."""
     for interview in existing_interviews:
         start = interview.scheduled_time
         end = start + timedelta(hours=1)
@@ -21,7 +18,6 @@ def is_conflict(scheduled_time: datetime, existing_interviews: List[Any]) -> boo
 def get_next_available_slot(
     interviewer: Any, existing_interviews: List[Any], preferred_time: datetime
 ) -> Optional[datetime]:
-    """Find the next available 1-hour slot for the interviewer that does not conflict and does not exceed max interviews per day."""
     day_start = preferred_time.replace(hour=0, minute=0, second=0, microsecond=0)
     day_end = day_start + timedelta(days=1)
     interviews_today = [iv for iv in existing_interviews if day_start <= iv.scheduled_time < day_end]
@@ -39,7 +35,6 @@ def get_next_available_slot(
     return None
 
 def balance_load(interviewers: List[Any]) -> Optional[Any]:
-    """Return the interviewer with the least assigned interviews. If tie, pick the one with lowest id."""
     if not interviewers:
         return None
     sorted_interviewers = sorted(
